@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;background:#04191d;color:#efece4;font-family:'Bricolage Grotesque',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#c8ff2e;text-decoration:none}
+a:hover{color:#efece4}
+::selection{background:#c8ff2e;color:#04191d}
+</style>
+</helmet>
+<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#04191d"></rect><circle cx="50" cy="50" r="18" fill="#c8ff2e"></circle></svg></template>
+<div ref="{{ rootRef }}" style="position:relative;min-height:100vh;background:#04191d;overflow-x:hidden">
+
+  <div ref="{{ progressRef }}" style="position:fixed;top:0;left:0;height:3px;width:0%;background:#c8ff2e;z-index:60;box-shadow:0 0 12px #c8ff2e"></div>
+
+  <nav style="position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px clamp(20px,4vw,56px);background:rgba(4,25,29,0.72);backdrop-filter:blur(14px);border-bottom:1px solid rgba(239,236,228,0.08)">
+    <a href="#top" style="display:flex;align-items:center;gap:10px;color:#efece4;font-weight:800;font-size:20px;letter-spacing:-0.02em">
+      <span style="width:10px;height:10px;border-radius:50%;background:#c8ff2e;box-shadow:0 0 14px #c8ff2e"></span>
+      <span>Mohammed Vaseem</span>
+    </a>
+    <div style="display:flex;align-items:center;gap:clamp(14px,2.4vw,32px);font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;flex-wrap:wrap;justify-content:flex-end">
+      <a href="#about" style="color:#b9c4c1" style-hover="color:#c8ff2e">About</a>
+      <a href="#work" style="color:#b9c4c1" style-hover="color:#c8ff2e">Work</a>
+      <a href="#recognition" style="color:#b9c4c1" style-hover="color:#c8ff2e">Recognition</a>
+      <a href="#field" style="color:#b9c4c1" style-hover="color:#c8ff2e">Field</a>
+      <a href="#cv" style="color:#b9c4c1" style-hover="color:#c8ff2e">CV</a>
+      <a href="#contact" style="color:#04191d;background:#c8ff2e;padding:10px 16px;border-radius:999px;font-weight:500" style-hover="background:#efece4;color:#04191d">Get in touch</a>
+    </div>
+  </nav>
+
+  <header id="top" style="position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden">
+    <canvas ref="{{ canvasRef }}" style="position:absolute;inset:0;width:100%;height:100%;display:block"></canvas>
+    <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 70% 40%, rgba(4,25,29,0) 0%, rgba(4,25,29,0.55) 70%, #04191d 100%);pointer-events:none"></div>
+    <div style="position:relative;z-index:2;width:100%;max-width:1360px;margin:0 auto;padding:140px clamp(20px,4vw,56px) 80px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(40px,6vw,96px);align-items:center">
+      <div>
+        <div data-reveal="1" style="display:inline-flex;align-items:flex-start;gap:12px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;font-size:12px;line-height:1.7;color:#c8ff2e;border:1px solid rgba(200,255,46,0.35);padding:10px 18px;border-radius:18px">
+          <span style="width:6px;height:6px;border-radius:50%;background:#c8ff2e;margin-top:8px;flex:none"></span>
+          <span>Chief Operations Officer · Operations Director<br>Business Development &amp; Strategy Leader</span>
+        </div>
+        <h1 data-reveal="2" style="margin:28px 0 0;font-weight:800;font-size:clamp(52px,8.4vw,128px);line-height:0.92;letter-spacing:-0.045em;text-wrap:balance">Mohammed<br><span style="color:#c8ff2e">Vaseem</span> Afzal</h1>
+        <p data-reveal="3" style="margin:32px 0 0;max-width:520px;font-size:clamp(18px,1.6vw,22px);line-height:1.5;color:#b9c4c1;font-weight:300;text-wrap:pretty">18+ years of progressive leadership across construction, infrastructure, water &amp; wastewater treatment and enterprise technology in Saudi Arabia and GCC markets.</p>
+        <div data-reveal="4" style="margin-top:40px;display:flex;gap:14px;flex-wrap:wrap">
+          <a href="#work" style="display:inline-flex;align-items:center;gap:10px;background:#c8ff2e;color:#04191d;padding:16px 26px;border-radius:999px;font-weight:600;font-size:16px" style-hover="background:#efece4;color:#04191d">View the work <span>→</span></a>
+          <a href="#recognition" style="display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(239,236,228,0.3);color:#efece4;padding:16px 26px;border-radius:999px;font-weight:400;font-size:16px" style-hover="border-color:#c8ff2e;color:#c8ff2e">Recognition</a>
+        </div>
+      </div>
+      <div data-reveal="3" style="position:relative;justify-self:center;width:min(100%,440px)">
+        <div ref="{{ portraitRef }}" style="position:relative;aspect-ratio:3/4;border-radius:220px 220px 28px 28px;overflow:hidden;border:1px solid rgba(239,236,228,0.18);box-shadow:0 40px 120px rgba(0,0,0,0.5)">
+          <img src="assets/profile-office.jpeg" alt="Mohammed Vaseem Afzal at his office" style="width:100%;height:100%;object-fit:cover;object-position:49% 50%;display:block">
+          <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,25,29,0) 55%,rgba(4,25,29,0.85) 100%)"></div>
+          <div style="position:absolute;left:22px;right:22px;bottom:20px;display:flex;justify-content:space-between;align-items:end;gap:12px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase">
+            <span style="color:#efece4">Chief Operations Officer<br><span style="color:#c8ff2e">Arkan Al Afdal Contracting</span></span>
+            <span style="color:#b9c4c1">Riyadh</span>
+          </div>
+        </div>
+        <div style="position:absolute;left:-28px;top:42%;background:#c8ff2e;color:#04191d;padding:14px 18px;border-radius:16px;font-weight:600;font-size:14px;line-height:1.2;box-shadow:0 20px 50px rgba(200,255,46,0.25)">Award-winning<br>leadership</div>
+      </div>
+    </div>
+    <a href="#about" style="position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:2;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#b9c4c1;display:flex;flex-direction:column;align-items:center;gap:10px">
+      <span>Scroll</span>
+      <span ref="{{ scrollCueRef }}" style="width:1px;height:40px;background:linear-gradient(#c8ff2e,transparent)"></span>
+    </a>
+  </header>
+
+  <div style="border-top:1px solid rgba(239,236,228,0.1);border-bottom:1px solid rgba(239,236,228,0.1);background:#062328;overflow:hidden;padding:22px 0">
+    <div ref="{{ marqueeRef }}" style="display:flex;gap:48px;white-space:nowrap;width:max-content;font-size:clamp(28px,3.4vw,44px);font-weight:600;letter-spacing:-0.02em">
+      <sc-for list="{{ marquee }}" as="m" hint-placeholder-count="10">
+        <span style="display:flex;align-items:center;gap:48px"><span>{{ m }}</span><span style="width:12px;height:12px;background:#c8ff2e;transform:rotate(45deg)"></span></span>
+      </sc-for>
+    </div>
+  </div>
+
+  <section id="about" style="max-width:1360px;margin:0 auto;padding:clamp(90px,12vw,160px) clamp(20px,4vw,56px)">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:clamp(40px,6vw,96px);align-items:center">
+      <div>
+        <div data-reveal="1" style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:#c8ff2e">01 — About</div>
+        <h2 data-reveal="2" style="margin:20px 0 0;font-size:clamp(36px,4.6vw,64px);line-height:1;letter-spacing:-0.035em;font-weight:600;text-wrap:balance">Equally at home in the boardroom and on site.</h2>
+        <p data-reveal="3" style="margin:28px 0 0;font-size:19px;line-height:1.6;color:#b9c4c1;font-weight:300;text-wrap:pretty">As COO of Arkan Al Afdal Contracting, Mohammed leads operations, corporate strategy, project execution and growth. Across six progressive roles he has opened new markets, secured prequalification on PIF Giga-Projects and won multi-million-riyal contracts with government, industrial and private-sector clients.</p>
+        <div data-reveal="4" style="margin-top:40px;display:flex;flex-direction:column;border-top:1px solid rgba(239,236,228,0.12)">
+          <sc-for list="{{ orgs }}" as="o" hint-placeholder-count="6">
+            <div style="display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:20px;padding:18px 0;border-bottom:1px solid rgba(239,236,228,0.12);transition:padding .4s" style-hover="padding-left:10px">
+              <div style="display:flex;flex-direction:column;gap:4px">
+                <span style="font-size:16px;font-weight:600;color:#efece4">{{ o.co }}</span>
+                <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;font-size:10px;letter-spacing:0.1em;color:#c8ff2e">{{ o.role }}</span>
+              </div>
+              <div style="font-size:15px;line-height:1.55;color:#b9c4c1;text-wrap:pretty">{{ o.d }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      <div data-reveal="2" style="position:relative">
+        <div style="border-radius:28px;overflow:hidden;aspect-ratio:4/5;border:1px solid rgba(239,236,228,0.14)">
+          <img src="assets/office.jpeg" alt="Mohammed at his office desk" style="width:100%;height:100%;object-fit:cover;object-position:52% 40%;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)" style-hover="transform:scale(1.05)">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" style="background:#efece4;color:#04191d;border-radius:40px 40px 0 0;padding:clamp(90px,12vw,160px) clamp(20px,4vw,56px)">
+    <div style="max-width:1360px;margin:0 auto">
+      <div style="display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap">
+        <div>
+          <div data-reveal="1" style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:#0b5b52">02 — Featured project</div>
+          <h2 data-reveal="2" style="margin:20px 0 0;font-size:clamp(36px,5.4vw,80px);line-height:0.96;letter-spacing:-0.04em;font-weight:800;max-width:900px;text-wrap:balance">Replacing the water networks of Qaryat al-Olaya.</h2>
+        </div>
+        <div data-reveal="3" style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;padding:10px 16px;border-radius:999px;background:#04191d;color:#c8ff2e">One team · One achievement</div>
+      </div>
+      <div style="margin-top:64px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px">
+        <div data-reveal="2" style="border-radius:28px;overflow:hidden;min-height:520px;position:relative;grid-row:span 2">
+          <img src="assets/water-network-event.jpeg" alt="Project briefing for the Qaryat al-Olaya water network" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)" style-hover="transform:scale(1.04)">
+          <div style="position:absolute;left:20px;bottom:20px;background:#04191d;color:#efece4;padding:12px 16px;border-radius:14px;font-size:14px">Stakeholder briefing · Project launch</div>
+        </div>
+        <sc-for list="{{ projectFacts }}" as="f" hint-placeholder-count="3">
+          <div data-reveal="3" style="border-radius:28px;background:#04191d;color:#efece4;padding:32px;display:flex;flex-direction:column;gap:14px;transition:transform .5s cubic-bezier(.2,.7,.2,1)" style-hover="transform:translateY(-6px)">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#c8ff2e">{{ f.k }}</div>
+            <div style="font-size:26px;font-weight:600;letter-spacing:-0.02em;line-height:1.15">{{ f.v }}</div>
+            <div style="font-size:15px;line-height:1.55;color:#b9c4c1">{{ f.d }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section id="recognition" style="background:#efece4;color:#04191d;padding:0 clamp(20px,4vw,56px) clamp(90px,12vw,160px)">
+    <div style="max-width:1360px;margin:0 auto;background:#04191d;color:#efece4;border-radius:40px;padding:clamp(36px,6vw,88px);position:relative;overflow:hidden">
+      <div style="position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(200,255,46,0.22),rgba(200,255,46,0) 70%);pointer-events:none"></div>
+      <div style="position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:clamp(40px,6vw,80px);align-items:center">
+        <div>
+          <div data-reveal="1" style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:#c8ff2e">03 — Recognition</div>
+          <div data-reveal="2" style="margin-top:24px;font-size:clamp(90px,14vw,200px);line-height:0.8;font-weight:800;letter-spacing:-0.06em;color:#c8ff2e">No.1</div>
+          <h2 data-reveal="3" style="margin:24px 0 0;font-size:clamp(30px,3.4vw,46px);line-height:1.05;letter-spacing:-0.03em;font-weight:600">Multiple appreciations<br>&amp; recognitions</h2>
+          <p data-reveal="4" style="margin:24px 0 0;font-size:18px;line-height:1.6;color:#b9c4c1;font-weight:300;max-width:520px;text-wrap:pretty">Honoured with multiple appreciations and awards throughout his career — including Employee of the Month at Tamear — in recognition of leadership, dedication and a consistent record of moving the business forward.</p>
+          <div data-reveal="4" style="margin-top:32px;font-size:30px;color:#efece4;direction:rtl;text-align:left;font-weight:300">الموظف المثالي</div>
+        </div>
+        <div data-reveal="2" style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+          <div style="grid-column:span 2;border-radius:22px;overflow:hidden;aspect-ratio:4/3;transform:rotate(-1.5deg);transition:transform .6s cubic-bezier(.2,.7,.2,1)" style-hover="transform:rotate(0deg) scale(1.02)">
+            <img src="assets/certificate.jpeg" alt="Certificate of appreciation" style="width:100%;height:100%;object-fit:cover;object-position:45% 40%;display:block">
+          </div>
+          <div style="border-radius:18px;overflow:hidden;aspect-ratio:1/1">
+            <img src="assets/trophy.jpeg" alt="Crystal award from Tamear" style="width:100%;height:100%;object-fit:cover;object-position:45% 50%;transform:rotate(90deg) scale(1.35);display:block">
+          </div>
+          <div style="border-radius:18px;overflow:hidden;aspect-ratio:1/1">
+            <img src="assets/award-ceremony.jpeg" alt="Receiving the award" style="width:100%;height:100%;object-fit:cover;object-position:60% 40%;display:block">
+          </div>
+        </div>
+      </div>
+      <div data-reveal="3" style="position:relative;margin-top:48px;border-radius:24px;overflow:hidden;aspect-ratio:21/9">
+        <img src="assets/team-celebration.jpeg" alt="Celebrating with the Tamear team" style="width:100%;height:100%;object-fit:cover;object-position:50% 35%;display:block">
+        <div style="position:absolute;left:20px;bottom:20px;background:#c8ff2e;color:#04191d;padding:10px 16px;border-radius:999px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase">Celebrated with the team</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="field" style="padding:clamp(90px,12vw,160px) 0;overflow:hidden">
+    <div style="max-width:1360px;margin:0 auto;padding:0 clamp(20px,4vw,56px);display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap">
+      <div>
+        <div data-reveal="1" style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:#c8ff2e">04 — Beyond the office</div>
+        <h2 data-reveal="2" style="margin:20px 0 0;font-size:clamp(36px,4.6vw,64px);line-height:1;letter-spacing:-0.035em;font-weight:600;max-width:760px;text-wrap:balance">Where the relationships are built.</h2>
+      </div>
+      <p data-reveal="3" style="margin:0;max-width:380px;font-size:17px;line-height:1.6;color:#b9c4c1;font-weight:300">Client and site visits on Giga-Projects, global exhibitions and partnership talks — the work that happens face to face.</p>
+    </div>
+    <div style="margin-top:64px;max-width:1360px;margin-left:auto;margin-right:auto;padding:0 clamp(20px,4vw,56px);display:flex;flex-direction:column;gap:80px">
+      <sc-for list="{{ gallery }}" as="grp" hint-placeholder-count="3">
+        <div style="display:flex;flex-direction:column;gap:28px">
+          <div data-reveal="1" style="display:flex;justify-content:space-between;align-items:end;gap:16px 40px;flex-wrap:wrap;border-top:1px solid rgba(239,236,228,0.14);padding-top:24px">
+            <div style="display:flex;align-items:baseline;gap:18px">
+              <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:#c8ff2e">{{ grp.n }}</span>
+              <h3 style="margin:0;font-size:clamp(26px,3vw,40px);font-weight:600;letter-spacing:-0.03em;line-height:1.05">{{ grp.t }}</h3>
+            </div>
+            <p style="margin:0;max-width:440px;font-size:15px;line-height:1.6;color:#b9c4c1">{{ grp.d }}</p>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px">
+            <sc-for list="{{ grp.photos }}" as="ph">
+              <button data-reveal="2" onClick="{{ ph.open }}" style="all:unset;cursor:zoom-in;display:block;position:relative;border-radius:22px;overflow:hidden;aspect-ratio:{{ ph.ar }};border:1px solid rgba(239,236,228,0.12);transition:box-shadow .5s" style-hover="box-shadow:0 0 0 2px #c8ff2e,0 30px 60px rgba(0,0,0,0.45)">
+                <img src="{{ ph.src }}" alt="{{ ph.c }}" style="width:100%;height:100%;object-fit:cover;object-position:{{ ph.pos }};display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)" style-hover="transform:scale(1.06)">
+                <span style="position:absolute;left:0;right:0;bottom:0;padding:48px 18px 16px;background:linear-gradient(180deg,rgba(4,25,29,0),rgba(4,25,29,0.9));font-size:15px;font-weight:600;color:#efece4">{{ ph.c }}</span>
+              </button>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section id="cv" style="background:#efece4;color:#04191d;border-radius:40px 40px 0 0;padding:clamp(90px,12vw,160px) clamp(20px,4vw,56px)">
+    <div style="max-width:1360px;margin:0 auto">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(32px,5vw,80px);align-items:end">
+        <div>
+          <div data-reveal="1" style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:#0b5b52">05 — Curriculum vitae</div>
+          <h2 data-reveal="2" style="margin:20px 0 0;font-size:clamp(36px,5.4vw,80px);line-height:0.96;letter-spacing:-0.04em;font-weight:800;text-wrap:balance">Operations, strategy &amp; growth.</h2>
+          <div data-reveal="3" style="margin-top:20px;font-size:17px;font-weight:600;color:#0b5b52;line-height:1.4">Chief Operations Officer · Operations Director · Business Development &amp; Strategy Leader</div>
+        </div>
+        <div>
+          <p data-reveal="2" style="margin:0;font-size:17px;line-height:1.65;color:#2b4246;text-wrap:pretty">Accomplished and commercially driven Chief Operations Officer, Operations Head and Business Development Director with over 18 years of progressive leadership experience across construction, infrastructure, water and wastewater treatment, and enterprise technology sectors in Saudi Arabia and GCC markets. Demonstrated expertise in corporate strategy, business transformation, operational excellence, P&amp;L management, strategic partnerships and large-scale project acquisition.</p>
+          <p data-reveal="3" style="margin:16px 0 0;font-size:17px;line-height:1.65;color:#2b4246;text-wrap:pretty">Proven track record of securing multi-million-riyal contracts, driving market expansion, establishing strategic alliances and achieving full vendor prequalification across PIF Giga &amp; Mega-Projects (NEOM, Red Sea, AMAALA, Diriyah, Qiddiya) and tier-one entities including National Water Company, SWCC, Saudi Aramco, SABIC, SEC and MODON. Experienced in delivering large-scale projects with strong familiarity with local supply chains, FIDIC contracts and public-sector and Giga-project standards — steering end-to-end operations, C-level stakeholder management, large-scale tendering and cross-functional teams.</p>
+          <div data-reveal="3" style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap">
+            <a href="assets/Mohammed-Vaseem-Afzal-CV.pdf" download="" style="display:inline-flex;align-items:center;gap:10px;background:#04191d;color:#c8ff2e;padding:14px 22px;border-radius:999px;font-weight:600;font-size:15px" style-hover="background:#0b5b52;color:#efece4">Download PDF <span>↓</span></a>
+            <a href="mailto:vaseem.1234@gmail.com" style="display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(4,25,29,0.3);color:#04191d;padding:14px 22px;border-radius:999px;font-size:15px" style-hover="border-color:#04191d;background:#04191d;color:#efece4">Contact</a>
+          </div>
+        </div>
+      </div>
+
+      <div data-reveal="2" style="margin-top:64px;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1px;background:rgba(4,25,29,0.14);border:1px solid rgba(4,25,29,0.14);border-radius:24px;overflow:hidden">
+        <sc-for list="{{ cvStats }}" as="st" hint-placeholder-count="4">
+          <div style="background:#efece4;padding:26px 24px">
+            <div style="font-size:clamp(40px,4.4vw,60px);font-weight:800;letter-spacing:-0.04em;line-height:1">{{ st.v }}</div>
+            <div style="margin-top:10px;font-size:14px;color:#2b4246">{{ st.l }}</div>
+          </div>
+        </sc-for>
+      </div>
+
+      <div style="margin-top:96px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:clamp(24px,4vw,64px)">
+        <div>
+          <div data-reveal="1" style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:#0b5b52">Experience</div>
+          <div data-reveal="2" style="margin-top:16px;font-size:15px;line-height:1.6;color:#2b4246;max-width:280px">Six progressive leadership roles, 2008 to today. Open each one for key achievements and full detail.</div>
+        </div>
+        <div style="grid-column:span 2;min-width:0;display:flex;flex-direction:column;border-top:1px solid rgba(4,25,29,0.2)">
+          <sc-for list="{{ jobs }}" as="j" hint-placeholder-count="6">
+            <div data-reveal="2" style="border-bottom:1px solid rgba(4,25,29,0.2)">
+              <button onClick="{{ j.toggle }}" style="all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;padding:28px 0" style-hover="color:#0b5b52">
+                <div style="display:flex;flex-direction:column;gap:8px;min-width:0">
+                  <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;font-size:11px;color:#0b5b52">{{ j.dates }}</div>
+                  <div style="font-size:clamp(22px,2.4vw,32px);font-weight:600;letter-spacing:-0.025em;line-height:1.1">{{ j.role }}</div>
+                  <div style="font-size:15px;color:#2b4246">{{ j.co }} · {{ j.loc }}</div>
+                </div>
+                <div style="width:48px;height:48px;border-radius:50%;background:{{ j.btnBg }};color:{{ j.btnFg }};display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:300;transition:background .3s">{{ j.sign }}</div>
+              </button>
+              <sc-if value="{{ j.open }}" hint-placeholder-val="{{ false }}">
+                <div style="margin:0 0 24px;background:#04191d;color:#efece4;border-radius:20px;padding:24px 26px">
+                  <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;font-size:11px;color:#c8ff2e">★ Key achievements</div>
+                  <ul style="margin:16px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px">
+                    <sc-for list="{{ j.wins }}" as="w">
+                      <li style="display:grid;grid-template-columns:14px minmax(0,1fr);gap:12px;font-size:15px;line-height:1.55">
+                        <span style="width:7px;height:7px;margin-top:8px;background:#c8ff2e;transform:rotate(45deg)"></span>
+                        <span>{{ w }}</span>
+                      </li>
+                    </sc-for>
+                  </ul>
+                </div>
+                <ul style="margin:0;padding:0 0 32px;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px 32px">
+                  <sc-for list="{{ j.bullets }}" as="b">
+                    <li style="display:grid;grid-template-columns:14px minmax(0,1fr);gap:12px;font-size:15px;line-height:1.55;color:#2b4246">
+                      <span style="width:8px;height:8px;margin-top:7px;background:#04191d;transform:rotate(45deg)"></span>
+                      <span>{{ b }}</span>
+                    </li>
+                  </sc-for>
+                </ul>
+              </sc-if>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <div data-reveal="2" style="margin-top:96px;background:#04191d;color:#efece4;border-radius:32px;padding:clamp(28px,4vw,48px)">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:#c8ff2e">Key clients</div>
+        <div style="margin-top:24px;display:flex;flex-wrap:wrap;gap:10px">
+          <sc-for list="{{ clients }}" as="cl" hint-placeholder-count="13">
+            <span style="padding:12px 20px;border-radius:999px;border:1px solid rgba(239,236,228,0.22);font-size:clamp(16px,1.6vw,20px);font-weight:600;letter-spacing:-0.01em;transition:all .3s" style-hover="background:#c8ff2e;color:#04191d;border-color:#c8ff2e">{{ cl }}</span>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="margin-top:96px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:clamp(24px,4vw,64px)">
+        <div data-reveal="1" style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:#0b5b52">Signature projects</div>
+        <div style="grid-column:span 2;min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1px;background:rgba(4,25,29,0.14);border:1px solid rgba(4,25,29,0.14);border-radius:24px;overflow:hidden">
+          <sc-for list="{{ signature }}" as="sp" hint-placeholder-count="7">
+            <div data-reveal="2" style="background:#efece4;padding:24px;display:flex;flex-direction:column;gap:8px;transition:background .3s" style-hover="background:#e3e8df">
+              <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;font-size:10px;color:#0b5b52">{{ sp.n }}</span>
+              <span style="font-size:19px;font-weight:600;letter-spacing:-0.02em;line-height:1.2">{{ sp.t }}</span>
+              <span style="font-size:14px;line-height:1.5;color:#2b4246">{{ sp.d }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="margin-top:96px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:clamp(24px,4vw,64px)">
+        <div data-reveal="1" style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:#0b5b52">Core competencies</div>
+        <div data-reveal="2" style="grid-column:span 2;min-width:0;display:flex;flex-wrap:wrap;gap:8px">
+          <sc-for list="{{ competencies }}" as="cp" hint-placeholder-count="16">
+            <span style="padding:10px 16px;border-radius:999px;background:rgba(4,25,29,0.06);border:1px solid rgba(4,25,29,0.12);font-size:15px;transition:all .25s" style-hover="background:#04191d;color:#c8ff2e;border-color:#04191d">{{ cp }}</span>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="margin-top:96px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px">
+        <div data-reveal="1" style="border-radius:28px;border:1px solid rgba(4,25,29,0.16);padding:32px">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:#0b5b52">Technical training</div>
+          <div style="margin-top:20px;display:flex;flex-direction:column;gap:12px">
+            <sc-for list="{{ tech }}" as="t" hint-placeholder-count="6">
+              <div style="font-size:15px;line-height:1.4;padding-bottom:12px;border-bottom:1px solid rgba(4,25,29,0.1)">{{ t }}</div>
+            </sc-for>
+          </div>
+        </div>
+        <div data-reveal="2" style="border-radius:28px;background:#04191d;color:#efece4;padding:32px;display:flex;flex-direction:column">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:#c8ff2e">Languages</div>
+          <div style="margin-top:20px;display:flex;flex-direction:column;gap:4px">
+            <sc-for list="{{ languages }}" as="l" hint-placeholder-count="6">
+              <div style="font-size:clamp(28px,2.8vw,38px);font-weight:600;letter-spacing:-0.03em;line-height:1.15" style-hover="color:#c8ff2e">{{ l }}</div>
+            </sc-for>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:20px">
+          <div data-reveal="3" style="border-radius:28px;background:#c8ff2e;color:#04191d;padding:32px">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase">Education</div>
+            <div style="margin-top:20px;font-size:24px;font-weight:600;letter-spacing:-0.02em;line-height:1.15">Bachelor of Engineering</div>
+          </div>
+          <div data-reveal="4" style="border-radius:28px;border:1px solid rgba(4,25,29,0.16);padding:32px">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:#0b5b52">Additional information</div>
+            <div style="margin-top:20px;display:flex;flex-direction:column;gap:14px">
+              <sc-for list="{{ extra }}" as="x" hint-placeholder-count="5">
+                <div style="display:flex;flex-direction:column;gap:2px">
+                  <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;font-size:10px;color:#2b4246">{{ x.k }}</span>
+                  <span style="font-size:16px;font-weight:600">{{ x.v }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:110px;background:#04191d;border-radius:40px;padding:clamp(32px,5vw,72px);position:relative;overflow:hidden">
+        <div style="position:absolute;left:-160px;bottom:-160px;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,rgba(200,255,46,0.18),rgba(200,255,46,0) 70%);pointer-events:none"></div>
+        <div style="position:relative;display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap">
+          <div>
+            <div data-reveal="1" style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:#c8ff2e">The document · 3 pages</div>
+            <h3 data-reveal="2" style="margin:16px 0 0;font-size:clamp(30px,3.6vw,52px);line-height:1;letter-spacing:-0.035em;font-weight:600;color:#efece4">Full CV, page by page.</h3>
+          </div>
+          <div data-reveal="3" style="display:flex;gap:12px;flex-wrap:wrap">
+            <button onClick="{{ openPage0 }}" style="all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(239,236,228,0.3);color:#efece4;padding:14px 22px;border-radius:999px;font-size:15px" style-hover="border-color:#c8ff2e;color:#c8ff2e">Read full screen</button>
+            <a href="assets/Mohammed-Vaseem-Afzal-CV.pdf" download="" style="display:inline-flex;align-items:center;gap:10px;background:#c8ff2e;color:#04191d;padding:14px 22px;border-radius:999px;font-weight:600;font-size:15px" style-hover="background:#efece4;color:#04191d">Download PDF <span>↓</span></a>
+          </div>
+        </div>
+        <div style="position:relative;margin-top:56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:clamp(20px,3vw,40px);align-items:start">
+          <sc-for list="{{ cvPages }}" as="pg" hint-placeholder-count="3">
+            <button data-reveal="{{ pg.d }}" onClick="{{ pg.open }}" style="all:unset;cursor:zoom-in;display:block;position:relative">
+              <div style="transform:rotate({{ pg.rot }});transition:transform .6s cubic-bezier(.2,.7,.2,1),box-shadow .6s;border-radius:10px;overflow:hidden;background:#ffffff;box-shadow:0 30px 70px rgba(0,0,0,0.45);outline:1px solid rgba(239,236,228,0.15)" style-hover="transform:rotate(0deg) translateY(-14px) scale(1.03);box-shadow:0 50px 100px rgba(0,0,0,0.6),0 0 0 2px #c8ff2e">
+                <img src="{{ pg.src }}" alt="{{ pg.alt }}" style="width:100%;aspect-ratio:850/1200;object-fit:cover;object-position:top;display:block">
+              </div>
+              <div style="margin-top:22px;display:flex;justify-content:space-between;align-items:center;gap:12px">
+                <span style="font-size:17px;font-weight:600;color:#efece4">{{ pg.t }}</span>
+                <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;font-size:11px;color:#c8ff2e">{{ pg.n }}</span>
+              </div>
+            </button>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="position:relative;padding:clamp(90px,12vw,160px) clamp(20px,4vw,56px) 48px;border-top:1px solid rgba(239,236,228,0.1);background:#062328">
+    <div style="max-width:1360px;margin:0 auto">
+      <div data-reveal="1" style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:#c8ff2e">06 — Contact</div>
+      <h2 data-reveal="2" style="margin:24px 0 0;font-size:clamp(48px,9vw,140px);line-height:0.9;letter-spacing:-0.05em;font-weight:800;text-wrap:balance">Let’s build<br>the next <span style="color:#c8ff2e">network.</span></h2>
+      <div data-reveal="3" style="margin-top:56px;display:flex;gap:14px;flex-wrap:wrap">
+        <a href="mailto:vaseem.1234@gmail.com" style="display:inline-flex;align-items:center;gap:12px;background:#c8ff2e;color:#04191d;padding:20px 30px;border-radius:999px;font-weight:600;font-size:18px" style-hover="background:#efece4;color:#04191d">vaseem.1234@gmail.com <span>↗</span></a>
+        <a href="tel:+966553821573" style="display:inline-flex;align-items:center;gap:12px;border:1px solid rgba(239,236,228,0.3);color:#efece4;padding:20px 30px;border-radius:999px;font-size:18px" style-hover="border-color:#c8ff2e;color:#c8ff2e">+966 55 382 1573 <span>↗</span></a>
+        <a href="assets/Mohammed-Vaseem-Afzal-CV.pdf" download="" style="display:inline-flex;align-items:center;gap:12px;border:1px solid rgba(239,236,228,0.3);color:#efece4;padding:20px 30px;border-radius:999px;font-size:18px" style-hover="border-color:#c8ff2e;color:#c8ff2e">Download CV <span>↓</span></a>
+      </div>
+      <div style="margin-top:120px;padding-top:28px;border-top:1px solid rgba(239,236,228,0.1);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.08em;color:#b9c4c1;text-transform:uppercase">
+        <span>© 2026 Mohammed Vaseem Afzal</span>
+        <span>Riyadh · Saudi Arabia</span>
+        <a href="#top" style="color:#c8ff2e" style-hover="color:#efece4">Back to top ↑</a>
+      </div>
+    </div>
+  </section>
+<sc-if value="{{ lbOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeLb }}" style="position:fixed;inset:0;z-index:100;background:rgba(2,14,17,0.92);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;gap:16px;padding:24px">
+      <button onClick="{{ prevPage }}" style="all:unset;cursor:pointer;width:52px;height:52px;border-radius:50%;border:1px solid rgba(239,236,228,0.3);color:#efece4;display:flex;align-items:center;justify-content:center;font-size:22px;flex:none" style-hover="background:#c8ff2e;color:#04191d;border-color:#c8ff2e">←</button>
+      <div onClick="{{ stop }}" style="display:flex;flex-direction:column;align-items:center;gap:14px;min-width:0">
+        <img src="{{ lbSrc }}" alt="{{ lbCap }}" style="max-height:84vh;max-width:calc(100vw - 180px);object-fit:contain;display:block;border-radius:10px;background:#ffffff;box-shadow:0 40px 120px rgba(0,0,0,0.6)">
+        <span style="font-size:16px;color:#efece4">{{ lbCap }}</span>
+      </div>
+      <button onClick="{{ nextPage }}" style="all:unset;cursor:pointer;width:52px;height:52px;border-radius:50%;border:1px solid rgba(239,236,228,0.3);color:#efece4;display:flex;align-items:center;justify-content:center;font-size:22px;flex:none" style-hover="background:#c8ff2e;color:#04191d;border-color:#c8ff2e">→</button>
+      <div style="position:absolute;top:20px;left:24px;right:24px;display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:#efece4">
+        <span>{{ lbNum }} / {{ lbTotal }}</span>
+        <button onClick="{{ closeLb }}" style="all:unset;cursor:pointer;color:#c8ff2e">Close ✕</button>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;motion&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;lively&quot;,&quot;calm&quot;],&quot;default&quot;:&quot;lively&quot;,&quot;tsType&quot;:&quot;'lively'|'calm'&quot;,&quot;section&quot;:&quot;Hero animation&quot;},&quot;density&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:60,&quot;max&quot;:160,&quot;step&quot;:10,&quot;default&quot;:90,&quot;unit&quot;:&quot;px&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Hero animation&quot;}}">
+const PAGES = [
+  { src: 'assets/cv2-page-1.png', t: 'Summary & recent roles', c: 'CV · Page 1', rot: '-2deg' },
+  { src: 'assets/cv2-page-2.png', t: 'Strategy roles & clients', c: 'CV · Page 2', rot: '1deg' },
+  { src: 'assets/cv2-page-3.png', t: 'Early career & projects', c: 'CV · Page 3', rot: '2.5deg' }
+];
+const GALLERY = [
+  { n: 'G/01', t: "Clients' visits", d: 'On site with Red Sea Global and partner teams, factory walk-throughs and project facility tours.', photos: [
+    { src: 'assets/visit-redsea-1.jpeg', c: 'Red Sea project site visit', ar: '4/3', pos: '50% 40%' },
+    { src: 'assets/visit-redsea-3.jpeg', c: 'Site walk with Red Sea team', ar: '4/3', pos: '60% 40%' },
+    { src: 'assets/visit-redsea-2.jpeg', c: 'Technical review on site', ar: '4/3', pos: '40% 40%' },
+    { src: 'assets/visit-warehouse.jpeg', c: 'Client delegation · Tamear facility', ar: '4/3', pos: '50% 50%' },
+    { src: 'assets/visit-factory.jpeg', c: 'Factory walk-through', ar: '4/3', pos: '50% 50%' },
+    { src: 'assets/visit-walk.jpeg', c: 'Hosting a client tour', ar: '4/3', pos: '50% 50%' },
+    { src: 'assets/marine-site.jpeg', c: 'Marine works inspection', ar: '4/3', pos: '30% 40%' },
+    { src: 'assets/desert-site.jpeg', c: 'Desert site visit', ar: '4/3', pos: '50% 50%' }] },
+  { n: 'G/02', t: 'Expos & exhibitions', d: 'Representing the business at international conferences and exhibitions alongside global companies.', photos: [
+    { src: 'assets/expo-1.jpeg', c: 'Alkhorayef Group pavilion', ar: '3/4', pos: '50% 50%' },
+    { src: 'assets/expo-3.jpeg', c: 'Water technology exhibition', ar: '3/4', pos: '50% 50%' },
+    { src: 'assets/expo-2.jpeg', c: 'Industry exhibition, Riyadh', ar: '3/4', pos: '50% 40%' }] },
+  { n: 'G/03', t: 'Strategic partnership explorations', d: 'Meetings with principals and partners to explore joint ventures and new opportunities.', photos: [
+    { src: 'assets/partner-1.jpeg', c: 'Partnership meeting', ar: '4/3', pos: '50% 50%' },
+    { src: 'assets/partner-2.jpeg', c: 'On the road with partners', ar: '4/3', pos: '50% 50%' }] }
+];
+const ALLPHOTOS = GALLERY.flatMap(g => g.photos);
+const JOBS = [
+  { role: 'Chief Operations Officer (COO)', co: 'Arkan Al Afdal Contracting Company', loc: 'Riyadh, Saudi Arabia', dates: 'September 2023 – Present', wins: [
+    "Strengthened the company's market positioning through strategic business development initiatives and engagement with major infrastructure project stakeholders.",
+    'Secured vendor prequalification approvals for major Saudi Mega and Giga-Projects, expanding market access and positioning the organization for high-value project opportunities.',
+    'Played a key role in securing multi-million-SAR project awards from NWC, NHC and PIF-affiliated clients, including Red Sea Global and AMAALA.'], bullets: [
+    'Directed and monitored the execution of multiple projects through assigned Project Managers, maintaining strategic oversight of performance, cost control and schedule adherence.',
+    'Regularly evaluated CPI and SPI, reviewed progress reports, identified performance gaps and drove corrective actions to deliver on budget, timeline, quality and contractual obligations.',
+    'Lead strategic business planning, operational execution and cross-functional management to align organizational performance with corporate objectives.',
+    'Drive corporate strategy and business development initiatives, ensuring alignment between organizational priorities and long-term growth objectives.',
+    'Direct executive-level client engagement, high-value tender participation, commercial negotiations and strategic contract acquisition.',
+    'Identify and evaluate new business opportunities and drive project acquisition from opportunity identification through commercial closure.',
+    'Oversee all construction operations, including project execution, resource management, crew coordination and strategic partnerships.',
+    'Collaborate with the CEO on stabilizing the company and driving growth initiatives to ensure long-term sustainability and improved profitability.',
+    'Monitor project progress, quality control and adherence to timelines and client expectations.',
+    'Manage vendor relationships and negotiations, ensuring timely procurement and delivery of materials.',
+    'Evaluate emerging markets to identify expansion and strategic partnership opportunities.'] },
+  { role: 'Country Manager', co: 'Hamad Bin Khalid Contracting Company (HBK)', loc: 'Riyadh, Saudi Arabia', dates: 'March 2023 – August 2023', wins: [
+    'Successfully established and spearheaded the Saudi Arabian operations of HBK Contracting in the Kingdom of Saudi Arabia.',
+    "Initiated and facilitated a strategic Joint Venture (JV) partnership with Al Ayuni Group, one of Saudi Arabia's leading contracting companies, to pursue major GIGA and MEGA infrastructure and development projects."], bullets: [
+    "Led strategic business development, stakeholder engagement, partnership management and client relationship initiatives to strengthen the company's presence in the Saudi construction market.",
+    'Strategically positioned the business for landmark Saudi tender opportunities, including NEOM – Trojena and the New Stadiums Projects.',
+    "Played a pivotal role in developing the company's Saudi market-entry strategy, identifying opportunities and establishing key industry relationships.",
+    "Facilitated the company's transition from market entry to operational readiness by coordinating business development, local stakeholder engagement and operational requirements."] },
+  { role: 'Business Development & Strategy Director', co: 'Tamear Saudi Real Estate Construction Company (PIF Company)', loc: 'Riyadh, Saudi Arabia', dates: 'March 2021 – February 2023', wins: [
+    'Secured vendor prequalification approvals and multi-million-SAR contract opportunities associated with National Housing Company and PIF Giga-Projects, including Red Sea Global and AMAALA.',
+    'Contributed to significant improvements in annual turnover, project award ratios and overall tender participation through targeted business development strategies.',
+    'Established departmental KPIs and introduced strategic performance monitoring initiatives to strengthen accountability and business execution.',
+    'Streamlined cross-departmental workflows, enhancing coordination and operational productivity across business functions.',
+    'Strengthened C-level partnerships and strategic channel relationships through structured market assessments and partner evaluation initiatives.'], bullets: [
+    'Developed and implemented corporate business strategies, departmental KPIs and performance monitoring frameworks to improve operational alignment and productivity.',
+    "Spearheaded C-level stakeholder engagement, strategic partnership development and business alliance initiatives to expand the company's commercial network.",
+    'Conducted market intelligence, partner assessments, competitive positioning and commercial risk evaluations to support strategic partnerships and joint ventures.',
+    'Directed nationwide sales operations and supervised end-to-end tender management — opportunity assessment, technical proposals, cost evaluation, bid submissions, negotiations and contract closure.',
+    'Formulated market expansion strategies, maintained business development pipelines and strengthened relationships with government, PIF-affiliated and private-sector stakeholders.',
+    'Cultivated C-level relationships and assessed potential strategic partnerships through market research, commercial evaluation and risk analysis.'] },
+  { role: 'Business Development Head & Branch Manager', co: 'Washnah Trading & Contracting Company', loc: 'Jeddah & Riyadh, Saudi Arabia', dates: 'September 2012 – February 2021', wins: [
+    'Secured vendor approvals from major government and industrial organizations across Saudi Arabia.',
+    'Successfully secured and awarded major contracts across water and wastewater treatment plants, strategic (GLS) storage tank facilities and turnkey infrastructure projects.',
+    'Established strategic relationships with international technical principals, enabling participation in major infrastructure and industrial projects with increased turnover and improved award ratios.',
+    'Promoted to Branch Manager to lead and oversee Regional Office Operations.'], bullets: [
+    "Strengthened the company's client portfolio by establishing and maintaining relationships with key government, industrial and enterprise organizations.",
+    'Spearheaded the acquisition of multiple turnkey contracts involving water and wastewater treatment plants, strategic GLS storage tanks and integrated infrastructure solutions.',
+    "Entrusted with leading the company's Riyadh Regional Office — overseeing branch operations, strategic management, business development and operational excellence.",
+    'Directed day-to-day branch operations as the key management representative, coordinating between headquarters, regional stakeholders, clients, consultants and partners.',
+    'Facilitated international technical collaborations and represented foreign principals in strategic business engagements.',
+    'Led sales teams and implemented market expansion initiatives for turnkey infrastructure and water treatment solutions.',
+    'Represented the organization at international conferences, global industry seminars and exhibitions to evaluate emerging water and wastewater technologies.',
+    'Established relationships with international technology providers, manufacturers and industry stakeholders to support business expansion.'] },
+  { role: 'Business Development Manager', co: 'Mowah Company Limited', loc: 'Riyadh, Saudi Arabia', dates: 'May 2010 – August 2012', wins: [
+    'Secured a landmark Build-Operate-Transfer (BOT) contract from MODON for the Jeddah Second Industrial City Water Project.',
+    'Expanded business development opportunities through contractor prequalification, international technical partnerships and strategic market development across Saudi Arabia and EMEA.',
+    'Established alliances with international technical partners and participated in client engagements and commercial project negotiations.'], bullets: [
+    'Identified and developed new business opportunities across Saudi Arabia and EMEA markets through market research, prospect identification and targeted client engagement.',
+    'Managed tender submissions, contractor prequalification, sales forecasting and strategic alliance development.',
+    'Collaborated with international technical partners to develop project-specific solutions and competitive proposals.',
+    'Delivered technical presentations, commercial proposals and client demonstrations for integrated industrial water and infrastructure solutions.',
+    'Coordinated commercial negotiations, bid bond arrangements, customer databases and contract finalization.',
+    'Conducted market intelligence, prospecting, sales forecasting and relationship development.'] },
+  { role: 'Business Development Specialist', co: 'Inovea Informatics', loc: 'India & Saudi Arabia', dates: 'March 2008 – April 2010', wins: [
+    'Successfully acquired an Inventory Management Software contract with Al Zughaibi Industries Ltd., Saudi Arabia, and undertook key account management responsibilities.',
+    'Spearheaded lead generation and market development, building a database of approximately 150 prospective corporate accounts across India and Gulf markets.'], bullets: [
+    'Prepared market research, business proposals and client presentations to support strategic account development.',
+    'Collaborated with business analysts and client representatives on project analysis, requirements gathering, scope definition and solution design.',
+    'Completed a three-month on-site client engagement in Saudi Arabia, finalizing project scope, requirements, metrics and deliverables.',
+    'Conducted market research to identify IT services and business process outsourcing opportunities.',
+    'Managed client relationships, commercial discussions, sales follow-ups and order closure.'] }
+];
+class Component extends DCLogic {
+  rootRef = React.createRef(); canvasRef = React.createRef(); progressRef = React.createRef();
+  marqueeRef = React.createRef(); portraitRef = React.createRef(); scrollCueRef = React.createRef();
+
+  componentDidMount() {
+    this.onKey = e => { if (!(this.state.lb >= 0)) return; const n = (this.state.lbSet === 'g' ? ALLPHOTOS : PAGES).length; if (e.key === 'Escape') this.setState({ lb: -1 }); if (e.key === 'ArrowRight') this.setState(s => ({ lb: (s.lb + 1) % n })); if (e.key === 'ArrowLeft') this.setState(s => ({ lb: (s.lb + n - 1) % n })); };
+    window.addEventListener('keydown', this.onKey);
+    this.setupReveal(); this.setupCanvas(); this.setupScroll(); this.setupMarquee();
+  }
+  componentWillUnmount() {
+    cancelAnimationFrame(this.raf); cancelAnimationFrame(this.mraf);
+    window.removeEventListener('scroll', this.onScroll); window.removeEventListener('scroll', this.revealCheck); window.removeEventListener('resize', this.onResize);
+    this.io && this.io.disconnect();
+  }
+  setupReveal() {
+    const els = this.rootRef.current.querySelectorAll('[data-reveal]');
+    els.forEach(el => {
+      const d = (+el.dataset.reveal - 1) * 110;
+      el.style.opacity = '0'; el.style.transform = 'translateY(36px)';
+      el.style.transition = `opacity 1s cubic-bezier(.2,.7,.2,1) ${d}ms, transform 1.1s cubic-bezier(.2,.7,.2,1) ${d}ms`;
+    });
+    const show = el => { if (el.dataset.shown) return; el.dataset.shown = '1'; el.style.opacity = '1'; el.style.transform = 'none'; this.io && this.io.unobserve(el); };
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || matchMedia('print').matches) { els.forEach(show); return; }
+    const check = () => { const vh = innerHeight; els.forEach(el => { if (!el.dataset.shown && el.getBoundingClientRect().top < vh * 0.92) show(el); }); };
+    this.io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) show(e.target); }), { threshold: 0.12 });
+    els.forEach(el => this.io.observe(el));
+    requestAnimationFrame(() => requestAnimationFrame(check));
+    this.revealCheck = check; window.addEventListener('scroll', check, { passive: true });
+    window.addEventListener('beforeprint', () => els.forEach(show));
+    setTimeout(() => els.forEach(show), 2500);
+  }
+  setupScroll() {
+    this.onScroll = () => {
+      const h = document.documentElement, max = h.scrollHeight - h.clientHeight, y = h.scrollTop;
+      if (this.progressRef.current) this.progressRef.current.style.width = (max > 0 ? y / max * 100 : 0) + '%';
+      if (this.portraitRef.current) this.portraitRef.current.style.transform = `translateY(${y * -0.08}px)`;
+    };
+    window.addEventListener('scroll', this.onScroll, { passive: true }); this.onScroll();
+  }
+  setupMarquee() {
+    let x = 0; const el = this.marqueeRef.current;
+    const tick = () => {
+      if (el) { const half = el.scrollWidth / 2; x -= 0.6; if (-x >= half) x += half; el.style.transform = `translateX(${x}px)`; }
+      this.mraf = requestAnimationFrame(tick);
+    };
+    tick();
+  }
+  setupCanvas() {
+    const c = this.canvasRef.current, ctx = c.getContext('2d');
+    const lively = (this.props.motion ?? 'lively') === 'lively';
+    const gap = (this.props.density ?? 90) / 4;
+    const speed = lively ? 1 : .45;
+    let W, H, lines = [], motes = [], mouse = { x: -9999, y: -9999, sx: -9999, sy: -9999 }, ripples = [];
+    const build = () => {
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      W = c.clientWidth; H = c.clientHeight; c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const count = Math.ceil(H / gap) + 6;
+      lines = Array.from({ length: count }, (_, i) => ({ y: (i - 3) * gap, ph: i * .35, hot: i % 9 === 4 }));
+      motes = Array.from({ length: Math.round(W * H / 14000) }, () => ({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.8 + .4, v: Math.random() * .4 + .1, ph: Math.random() * 6.28 }));
+    };
+    this.onResize = build; window.addEventListener('resize', build);
+    const host = c.parentElement;
+    host.addEventListener('mousemove', ev => { const r = c.getBoundingClientRect(); mouse.x = ev.clientX - r.left; mouse.y = ev.clientY - r.top; });
+    host.addEventListener('mouseleave', () => { mouse.x = mouse.y = -9999; });
+    host.addEventListener('click', ev => { const r = c.getBoundingClientRect(); ripples.push({ x: ev.clientX - r.left, y: ev.clientY - r.top, t: 0 }); });
+    build();
+    let time = 0;
+    const wave = (x, L) => {
+      let y = L.y + Math.sin(x * .004 + time * .9 + L.ph) * 26 + Math.sin(x * .011 - time * 1.3 + L.ph * 1.7) * 9 + Math.sin(x * .0017 + time * .4) * 40;
+      const dx = x - mouse.sx, dy = y - mouse.sy, d = Math.hypot(dx, dy);
+      if (d < 240) y += (dy / (d || 1)) * (1 - d / 240) * 46;
+      for (const r of ripples) { const rd = Math.hypot(x - r.x, y - r.y), ring = r.t * 600; const k = Math.max(0, 1 - Math.abs(rd - ring) / 60) * (1 - r.t); y += Math.sin(rd * .08) * k * 18; }
+      return y;
+    };
+    const draw = () => {
+      time += .012 * speed;
+      mouse.sx += (mouse.x - mouse.sx) * .08; mouse.sy += (mouse.y - mouse.sy) * .08;
+      if (mouse.x < -999) { mouse.sx = mouse.x; mouse.sy = mouse.y; }
+      ripples.forEach(r => r.t += .008); ripples = ripples.filter(r => r.t < 1);
+      ctx.fillStyle = '#04191d'; ctx.fillRect(0, 0, W, H);
+      const g = ctx.createRadialGradient(W * (.7 + Math.sin(time * .5) * .12), H * (.35 + Math.cos(time * .4) * .12), 0, W * .7, H * .4, Math.max(W, H) * .75);
+      g.addColorStop(0, 'rgba(20,104,104,0.6)'); g.addColorStop(.5, 'rgba(8,52,58,0.35)'); g.addColorStop(1, 'rgba(4,25,29,0)');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      const step = 8;
+      for (const L of lines) {
+        ctx.beginPath();
+        for (let x = -20; x <= W + 20; x += step) { const y = wave(x, L); x < 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); }
+        if (L.hot) {
+          const sweep = ((time * 120 + L.ph * 300) % (W + 600)) - 300;
+          const lg = ctx.createLinearGradient(sweep - 300, 0, sweep + 300, 0);
+          lg.addColorStop(0, 'rgba(200,255,46,0.08)'); lg.addColorStop(.5, 'rgba(200,255,46,0.95)'); lg.addColorStop(1, 'rgba(200,255,46,0.08)');
+          ctx.strokeStyle = lg; ctx.lineWidth = 1.6; ctx.shadowColor = '#c8ff2e'; ctx.shadowBlur = 10;
+        } else {
+          const a = .07 + (Math.sin(time + L.ph) + 1) * .04;
+          ctx.strokeStyle = `rgba(150,215,205,${a})`; ctx.lineWidth = 1; ctx.shadowBlur = 0;
+        }
+        ctx.stroke(); ctx.shadowBlur = 0;
+      }
+      for (const m of motes) {
+        m.y -= m.v * speed; m.x += Math.sin(time * 2 + m.ph) * .3;
+        if (m.y < -10) { m.y = H + 10; m.x = Math.random() * W; }
+        const near = Math.max(0, 1 - Math.hypot(m.x - mouse.sx, m.y - mouse.sy) / 180);
+        ctx.fillStyle = near > 0 ? `rgba(200,255,46,${.35 + near * .65})` : `rgba(239,236,228,${.12 + (Math.sin(time * 3 + m.ph) + 1) * .1})`;
+        ctx.beginPath(); ctx.arc(m.x, m.y, m.r + near * 1.5, 0, 6.28); ctx.fill();
+      }
+      for (const r of ripples) {
+        ctx.strokeStyle = `rgba(200,255,46,${(1 - r.t) * .6})`; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.arc(r.x, r.y, r.t * 600, 0, 6.28); ctx.stroke();
+      }
+      if (this.scrollCueRef.current) this.scrollCueRef.current.style.transform = `scaleY(${.5 + (Math.sin(time * 4) + 1) / 4})`;
+      this.raf = requestAnimationFrame(draw);
+    };
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { draw(); cancelAnimationFrame(this.raf); } else draw();
+  }
+
+  renderVals() {
+    const words = ['Executive Leadership & Corporate Governance', 'Business Transformation & Organizational Growth', 'Operations Management & Operational Excellence', 'P&L Management & Financial Performance', 'Revenue Growth & Commercial Strategy', 'Mega-Project & Giga-Project Acquisition', 'Government & PIF Project Engagement', 'Strategic Partnerships & Joint Ventures', 'Tendering, Bidding & Contract Negotiations', 'Vendor Registration & Prequalification', 'Key Account & Stakeholder Management', 'KPI Development & Performance Management', 'Cross-Functional Team Leadership', 'Market Intelligence & Competitive Analysis', 'Commercial Risk Assessment & Mitigation', 'Strategic Business Development & Market Expansion'];
+    const open = this.state.openJob ?? 0;
+    const lbList = this.state.lbSet === 'g' ? ALLPHOTOS : PAGES, lbI = Math.max(0, this.state.lb ?? 0);
+    const jobs = JOBS.map((j, i) => ({ ...j, open: i === open, sign: i === open ? '−' : '+', btnBg: i === open ? '#04191d' : 'rgba(4,25,29,0.08)', btnFg: i === open ? '#c8ff2e' : '#04191d', toggle: () => this.setState({ openJob: i === open ? -1 : i }) }));
+    return {
+      rootRef: this.rootRef, canvasRef: this.canvasRef, progressRef: this.progressRef,
+      marqueeRef: this.marqueeRef, portraitRef: this.portraitRef, scrollCueRef: this.scrollCueRef,
+      marquee: [...words, ...words],
+      
+      orgs: [
+        { co: 'Arkan Al Afdal', role: 'COO', d: 'Secured Mega & Giga-Project prequalification and multi-million-SAR awards from NWC, NHC, Red Sea Global and AMAALA; oversees all project execution.' },
+        { co: 'HBK Contracting', role: 'Country Manager', d: 'Established Saudi operations and initiated a strategic JV with Al Ayuni Group; positioned HBK for NEOM – Trojena tenders.' },
+        { co: 'Tamear (PIF)', role: 'BD & Strategy Director', d: 'Lifted turnover, award ratios and tender participation; won NHC and PIF Giga-Project opportunities.' },
+        { co: 'Washnah', role: 'BD Head & Branch Manager', d: 'Won water and wastewater plants, GLS storage tanks and turnkey contracts; promoted to lead the Riyadh regional office.' },
+        { co: 'Mowah', role: 'BD Manager', d: 'Secured the landmark MODON BOT contract for the Jeddah Second Industrial City Water Project.' },
+        { co: 'Inovea Informatics', role: 'BD Specialist', d: 'Acquired an inventory software contract with Al Zughaibi Industries and built a 150-account pipeline.' }
+      ],
+      projectFacts: [
+        { k: 'Client', v: 'National Water Company', d: 'Network replacement programme for the governorate of Qaryat al-Olaya.' },
+        { k: 'Contractor', v: 'Arkan Al Afdal Contracting', d: 'The company Mohammed leads as Chief Operations Officer since September 2023.' },
+        { k: 'Scope', v: 'End-to-end water network renewal', d: 'Replacing ageing lines to secure reliable supply for the community.' }
+      ],
+      jobs,
+      cvPages: PAGES.map((p, i) => ({ ...p, alt: p.c, d: String(i + 1), n: '0' + (i + 1) + ' / 03', open: () => this.setState({ lb: i, lbSet: 'cv' }) })),
+      openPage0: () => this.setState({ lb: 0, lbSet: 'cv' }),
+      gallery: GALLERY.map(g => ({ ...g, photos: g.photos.map(p => ({ ...p, open: () => this.setState({ lb: ALLPHOTOS.indexOf(p), lbSet: 'g' }) })) })),
+      lbOpen: this.state.lb != null && this.state.lb >= 0,
+      lbSrc: lbList[lbI]?.src, lbCap: lbList[lbI]?.c, lbNum: lbI + 1, lbTotal: lbList.length,
+      closeLb: () => this.setState({ lb: -1 }),
+      stop: e => e.stopPropagation(),
+      prevPage: e => { e.stopPropagation(); this.setState(s => ({ lb: (s.lb + lbList.length - 1) % lbList.length })); },
+      nextPage: e => { e.stopPropagation(); this.setState(s => ({ lb: (s.lb + 1) % lbList.length })); },
+      signature: [
+        { n: 'S/01', t: 'Red Sea Global & AMAALA', d: 'Multi-million-SAR PIF Giga-Project awards' },
+        { n: 'S/02', t: 'MODON BOT Contract', d: 'Jeddah Second Industrial City Water Project' },
+        { n: 'S/03', t: 'NWC & NHC Awards', d: 'Multiple projects with National Water Company & National Housing Company' },
+        { n: 'S/04', t: 'NEOM – Trojena', d: 'Positioned HBK for landmark tender opportunities' },
+        { n: 'S/05', t: 'JV with Global Leaders', d: 'For GIGA & MEGA infrastructure projects' },
+        { n: 'S/06', t: 'Water & Wastewater Plants', d: 'Turnkey WTP / STP & GLS storage tanks' },
+        { n: 'S/07', t: 'National Housing Program', d: '1000 Villas Mashriqia – NHC · 191 Villas ASAALA – NHC' }
+      ],
+      cvStats: [{ v: '18+', l: 'Years of leadership in KSA & GCC' }, { v: '6', l: 'Progressive leadership roles' }, { v: '13', l: 'Key clients incl. PIF Giga-Projects' }, { v: '6', l: 'Languages spoken' }],
+      clients: ['NEOM', 'Red Sea Global', 'AMAALA', 'Diriyah Gate', 'Qiddiya', 'National Water Company', 'National Housing Company', 'SWCC', 'Saudi Aramco', 'SABIC', 'SEC', 'MODON', 'Multiple Ministries in KSA'],
+      competencies: ['Executive Leadership & Corporate Governance', 'Business Transformation & Organizational Growth', 'Operations Management & Operational Excellence', 'P&L Management & Financial Performance', 'Revenue Growth & Commercial Strategy', 'Mega-Project & Giga-Project Acquisition', 'Government & PIF Project Engagement', 'Strategic Partnerships & Joint Ventures', 'Tendering, Bidding & Contract Negotiations', 'Vendor Registration & Prequalification', 'Key Account & Stakeholder Management', 'KPI Development & Performance Management', 'Cross-Functional Team Leadership', 'Market Intelligence & Competitive Analysis', 'Commercial Risk Assessment & Mitigation', 'Strategic Business Development & Market Expansion'],
+      tech: ['SAP Business Warehouse (SAP BW)', 'Enterprise Content Management (ECM)', 'Turnkey Infrastructure & Construction Solutions', 'Management Information Systems (MIS)', 'MBR, SBR, RO, STP & IWWTP Systems', 'Technical & Commercial Proposal Development'],
+      languages: ['English', 'Arabic', 'Hindi', 'Urdu', 'Telugu', 'Kannada'],
+      extra: [{ k: 'Nationality', v: 'Indian' }, { k: 'Current location', v: 'Riyadh, Saudi Arabia' }, { k: 'Iqama status', v: 'Valid and transferable' }, { k: 'Driving license', v: 'Valid Saudi Arabian license' }, { k: 'Marital status', v: 'Married' }],
+    };
+  }
+}
+</script>
+</body>
+</html>
